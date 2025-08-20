@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Interaktif: 4 Rumus Ajaib Excel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #118AB2, #06D6A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .interactive-input:focus {
+            box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.4);
+            z-index: 10;
+            position: relative;
+        }
+        .formula-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .formula-btn.active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-[#073B4C]">
+
+    <div class="container mx-auto p-4 sm:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black mb-2 gradient-text">Excel Nggak Bikin Pusing!</h1>
+            <p class="text-lg md:text-xl text-gray-600">Kenalan dengan 4 Rumus Ajaib untuk Perhitungan Cepat</p>
+        </header>
+
+        <main class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-center text-[#118AB2] mb-6">Playground Rumus Interaktif</h2>
+            <p class="text-center text-gray-600 mb-8">Ubah angka di sel, lalu pilih rumus di bawah untuk melihat hasilnya!</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-center">Data Kamu (Worksheet)</h3>
+                    <div class="border border-gray-300 rounded-lg p-1 bg-gray-50">
+                        <div class="grid grid-cols-[3rem,1fr] gap-x-1 font-mono text-center text-gray-500">
+                            <div class="p-2"></div>
+                            <div class="p-2 bg-gray-200 rounded-t font-bold">A</div>
+                        </div>
+                        <div class="grid grid-cols-[3rem,1fr] gap-x-1 items-center">
+                            <div class="p-2 font-mono font-bold text-center text-gray-500 bg-gray-200 rounded-l">1</div>
+                            <input type="number" value="50000" class="data-input w-full p-2 border-t border-b border-gray-300 text-right font-mono focus:outline-none interactive-input">
+                            
+                            <div class="p-2 font-mono font-bold text-center text-gray-500 bg-gray-200 rounded-l">2</div>
+                            <input type="number" value="35000" class="data-input w-full p-2 border-t border-b border-gray-300 text-right font-mono focus:outline-none interactive-input">
+                            
+                            <div class="p-2 font-mono font-bold text-center text-gray-500 bg-gray-200 rounded-l">3</div>
+                            <input type="number" value="70000" class="data-input w-full p-2 border-t border-b border-gray-300 text-right font-mono focus:outline-none interactive-input">
+                            
+                            <div class="p-2 font-mono font-bold text-center text-gray-500 bg-gray-200 rounded-l">4</div>
+                            <input type="number" value="25000" class="data-input w-full p-2 border-t border-b border-gray-300 text-right font-mono focus:outline-none interactive-input">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-center">Hasil Perhitungan</h3>
+                    <div class="flex items-center bg-gray-200 p-1 rounded-lg border border-gray-300 sticky top-2 z-20">
+                        <span class="font-mono text-gray-600 px-2 py-1 bg-gray-300 rounded-l-md">fx</span>
+                        <div id="formula-bar" class="w-full bg-white p-1 rounded-r-md font-mono text-gray-800 truncate">
+                            =SUM(A1:A4)
+                        </div>
+                    </div>
+
+                    <div id="result-display" class="bg-gray-50 p-6 rounded-lg border border-gray-200 text-center">
+                        <h4 id="result-title" class="text-xl font-bold text-[#06D6A0]">SUM (Total)</h4>
+                        <p id="result-value" class="text-5xl font-extrabold text-gray-800 mt-2">180.000</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                        <button class="formula-btn p-3 rounded-lg font-bold bg-[#06D6A0] text-white" data-name="sum">SUM</button>
+                        <button class="formula-btn p-3 rounded-lg font-bold bg-[#FFD166] text-white" data-name="average">AVERAGE</button>
+                        <button class="formula-btn p-3 rounded-lg font-bold bg-[#FF6B6B] text-white" data-name="max">MAX</button>
+                        <button class="formula-btn p-3 rounded-lg font-bold bg-[#118AB2] text-white" data-name="min">MIN</button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="text-center mt-12">
+            <p class="text-gray-600">Kuncinya adalah mencoba. Sekarang kamu bisa praktik langsung di atas!</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('.data-input');
+            const formulaBar = document.getElementById('formula-bar');
+            const resultTitle = document.getElementById('result-title');
+            const resultValue = document.getElementById('result-value');
+            const formulaButtons = document.querySelectorAll('.formula-btn');
+
+            let activeFormula = 'sum';
+            let calculatedResults = {};
+            const formatter = new Intl.NumberFormat('id-ID');
+
+            const formulaDetails = {
+                sum: { title: "SUM (Total)", formula: "=SUM(A1:A4)", color: "text-[#06D6A0]" },
+                average: { title: "AVERAGE (Rata-Rata)", formula: "=AVERAGE(A1:A4)", color: "text-[#FFD166]" },
+                max: { title: "MAX (Nilai Tertinggi)", formula: "=MAX(A1:A4)", color: "text-[#FF6B6B]" },
+                min: { title: "MIN (Nilai Terkecil)", formula: "=MIN(A1:A4)", color: "text-[#118AB2]" }
+            };
+
+            function calculate() {
+                const numbers = Array.from(inputs).map(input => parseFloat(input.value) || 0);
+                const validNumbers = numbers.filter(n => !isNaN(n));
+
+                if (validNumbers.length === 0) {
+                    calculatedResults = { sum: 0, average: 0, max: 0, min: 0 };
+                    return;
+                }
+
+                const sum = validNumbers.reduce((acc, val) => acc + val, 0);
+                const average = sum / validNumbers.length;
+                const max = Math.max(...validNumbers);
+                const min = Math.min(...validNumbers);
+
+                calculatedResults = { sum, average, max, min };
+            }
+
+            function updateDisplay() {
+                const details = formulaDetails[activeFormula];
+                const value = calculatedResults[activeFormula];
+
+                formulaBar.textContent = details.formula;
+                resultTitle.textContent = details.title;
+                
+                resultTitle.className = `text-xl font-bold ${details.color}`;
+                resultValue.textContent = formatter.format(parseFloat(value.toFixed(2)));
+
+                formulaButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.name === activeFormula) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+
+            function run() {
+                calculate();
+                updateDisplay();
+            }
+
+            inputs.forEach(input => {
+                input.addEventListener('input', run);
+            });
+
+            formulaButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    activeFormula = button.dataset.name;
+                    run();
+                });
+            });
+            
+            run();
+        });
+    </script>
+
+</body>
+</html>

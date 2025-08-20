@@ -30,6 +30,9 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
+        #explanation-container {
+            min-height: 120px;
+        }
     </style>
 </head>
 <body class="bg-gray-100 text-[#073B4C]">
@@ -95,8 +98,15 @@
             </div>
         </main>
 
+        <section class="mt-12 bg-white rounded-lg shadow-lg p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-center text-[#118AB2] mb-8">Penjelasan Rumus</h2>
+            <div id="explanation-container" class="p-4 rounded-lg border-l-4 transition-all duration-300">
+                
+            </div>
+        </section>
+
         <footer class="text-center mt-12">
-            <p class="text-gray-600">Kuncinya adalah mencoba. Sekarang kamu bisa praktik langsung di atas!</p>
+            <p class="text-gray-600">Sekarang kamu sudah tahu teorinya, langsung praktikkan di playground di atas!</p>
         </footer>
 
     </div>
@@ -108,16 +118,45 @@
             const resultTitle = document.getElementById('result-title');
             const resultValue = document.getElementById('result-value');
             const formulaButtons = document.querySelectorAll('.formula-btn');
+            const explanationContainer = document.getElementById('explanation-container');
 
             let activeFormula = 'sum';
             let calculatedResults = {};
             const formatter = new Intl.NumberFormat('id-ID');
 
             const formulaDetails = {
-                sum: { title: "SUM (Total)", formula: "=SUM(A1:A4)", color: "text-[#06D6A0]" },
-                average: { title: "AVERAGE (Rata-Rata)", formula: "=AVERAGE(A1:A4)", color: "text-[#FFD166]" },
-                max: { title: "MAX (Nilai Tertinggi)", formula: "=MAX(A1:A4)", color: "text-[#FF6B6B]" },
-                min: { title: "MIN (Nilai Terkecil)", formula: "=MIN(A1:A4)", color: "text-[#118AB2]" }
+                sum: { 
+                    title: "SUM (Total)", 
+                    explanationTitle: "SUM: Si Penjumlah Super Cepat",
+                    formula: "=SUM(A1:A4)", 
+                    color: "text-[#06D6A0]",
+                    explanation: "Rumus ini bertugas menjumlahkan semua angka yang kamu pilih. Sangat berguna untuk menghitung total pengeluaran, total penjualan, atau data angka lainnya.",
+                    style: "bg-green-50 border-green-400"
+                },
+                average: { 
+                    title: "AVERAGE (Rata-Rata)", 
+                    explanationTitle: "AVERAGE: Si Pencari Rata-Rata",
+                    formula: "=AVERAGE(A1:A4)", 
+                    color: "text-[#FFD166]",
+                    explanation: "Seperti namanya, AVERAGE digunakan untuk mencari nilai rata-rata dari sekumpulan angka. Cocok untuk menghitung rata-rata nilai ujian atau performa bulanan.",
+                    style: "bg-yellow-50 border-yellow-400"
+                },
+                max: { 
+                    title: "MAX (Nilai Tertinggi)", 
+                    explanationTitle: "MAX: Sang Juara Nilai Tertinggi",
+                    formula: "=MAX(A1:A4)", 
+                    color: "text-[#FF6B6B]",
+                    explanation: "Butuh cepat menemukan angka paling besar di antara puluhan data? MAX akan langsung menunjuk angka dengan nilai paling tinggi dalam sekejap.",
+                    style: "bg-red-50 border-red-400"
+                },
+                min: { 
+                    title: "MIN (Nilai Terkecil)", 
+                    explanationTitle: "MIN: Ahli Nilai Terkecil",
+                    formula: "=MIN(A1:A4)", 
+                    color: "text-[#118AB2]",
+                    explanation: "Kebalikan dari MAX, MIN adalah jagoan dalam menemukan angka paling kecil. Berguna untuk mencari harga termurah atau data dengan nilai terendah.",
+                    style: "bg-cyan-50 border-cyan-400"
+                }
             };
 
             function calculate() {
@@ -143,7 +182,6 @@
 
                 formulaBar.textContent = details.formula;
                 resultTitle.textContent = details.title;
-                
                 resultTitle.className = `text-xl font-bold ${details.color}`;
                 resultValue.textContent = formatter.format(parseFloat(value.toFixed(2)));
 
@@ -153,6 +191,12 @@
                         btn.classList.add('active');
                     }
                 });
+
+                explanationContainer.className = `p-4 rounded-lg border-l-4 transition-all duration-300 ${details.style}`;
+                explanationContainer.innerHTML = `
+                    <h3 class="text-xl font-bold ${details.color}">${details.explanationTitle}</h3>
+                    <p class="text-gray-700 mt-1">${details.explanation}</p>
+                `;
             }
 
             function run() {

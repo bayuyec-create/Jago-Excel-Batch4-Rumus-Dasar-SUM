@@ -31,7 +31,7 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
         #explanation-container {
-            min-height: 120px;
+            min-height: 180px;
         }
     </style>
 </head>
@@ -131,7 +131,9 @@
                     formula: "=SUM(A1:A4)", 
                     color: "text-[#06D6A0]",
                     explanation: "Rumus ini bertugas menjumlahkan semua angka yang kamu pilih. Sangat berguna untuk menghitung total pengeluaran, total penjualan, atau data angka lainnya.",
-                    style: "bg-green-50 border-green-400"
+                    style: "bg-green-50 border-green-400",
+                    syntax: "SUM(angka1; [angka2]; ...)",
+                    syntaxExplanation: "Kamu bisa memasukkan angka atau rentang sel (contoh: A1:A4) yang ingin dijumlahkan."
                 },
                 average: { 
                     title: "AVERAGE (Rata-Rata)", 
@@ -139,7 +141,9 @@
                     formula: "=AVERAGE(A1:A4)", 
                     color: "text-[#FFD166]",
                     explanation: "Seperti namanya, AVERAGE digunakan untuk mencari nilai rata-rata dari sekumpulan angka. Cocok untuk menghitung rata-rata nilai ujian atau performa bulanan.",
-                    style: "bg-yellow-50 border-yellow-400"
+                    style: "bg-yellow-50 border-yellow-400",
+                    syntax: "AVERAGE(angka1; [angka2]; ...)",
+                    syntaxExplanation: "Sama seperti SUM, kamu bisa memasukkan angka atau rentang sel untuk dihitung rata-ratanya."
                 },
                 max: { 
                     title: "MAX (Nilai Tertinggi)", 
@@ -147,7 +151,9 @@
                     formula: "=MAX(A1:A4)", 
                     color: "text-[#FF6B6B]",
                     explanation: "Butuh cepat menemukan angka paling besar di antara puluhan data? MAX akan langsung menunjuk angka dengan nilai paling tinggi dalam sekejap.",
-                    style: "bg-red-50 border-red-400"
+                    style: "bg-red-50 border-red-400",
+                    syntax: "MAX(angka1; [angka2]; ...)",
+                    syntaxExplanation: "Masukkan semua angka atau rentang sel yang ingin kamu bandingkan untuk menemukan nilai tertingginya."
                 },
                 min: { 
                     title: "MIN (Nilai Terkecil)", 
@@ -155,7 +161,9 @@
                     formula: "=MIN(A1:A4)", 
                     color: "text-[#118AB2]",
                     explanation: "Kebalikan dari MAX, MIN adalah jagoan dalam menemukan angka paling kecil. Berguna untuk mencari harga termurah atau data dengan nilai terendah.",
-                    style: "bg-cyan-50 border-cyan-400"
+                    style: "bg-cyan-50 border-cyan-400",
+                    syntax: "MIN(angka1; [angka2]; ...)",
+                    syntaxExplanation: "Masukkan semua angka atau rentang sel untuk dicari mana yang memiliki nilai paling kecil."
                 }
             };
 
@@ -196,6 +204,11 @@
                 explanationContainer.innerHTML = `
                     <h3 class="text-xl font-bold ${details.color}">${details.explanationTitle}</h3>
                     <p class="text-gray-700 mt-1">${details.explanation}</p>
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <p class="font-bold text-gray-600">Sintaks:</p>
+                        <code class="block bg-gray-200 text-gray-800 p-2 rounded mt-1 font-mono">${details.syntax}</code>
+                        <p class="text-sm text-gray-600 mt-1">${details.syntaxExplanation}</p>
+                    </div>
                 `;
             }
 
